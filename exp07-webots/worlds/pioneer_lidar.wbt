@@ -1,0 +1,106 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/adept/pioneer3/protos/Pioneer3dx.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/devices/sick/protos/SickLms291.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/obstacles/protos/OilBarrel.proto"
+
+WorldInfo {
+  info [
+    "Pioneer 3-DX with a SICK LMS 291 lidar doing follow-the-gap navigation through a cluttered room."
+  ]
+  title "Pioneer lidar navigation"
+}
+Viewpoint {
+  orientation 0.44098070079352647 0.4410202790497643 -0.7816886432554323 1.8158553468771572
+  position 1.9647236863405677 7.7706723177384935 13.971920858348227
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 8 8
+  floorTileSize 1 1
+  wallHeight 0.6
+}
+WoodenBox {
+  translation 1.5 1 0.3
+  name "crate1"
+}
+WoodenBox {
+  translation -1.8 2.2 0.3
+  name "crate2"
+  size 1.2 0.6 0.6
+}
+WoodenBox {
+  translation -1.2 -1.5 0.3
+  rotation 0 0 1 0.7
+  name "crate3"
+  size 0.6 1 0.6
+}
+WoodenBox {
+  translation 2.4 -2 0.3
+  name "crate4"
+}
+WoodenBox {
+  translation 0 3 0.3
+  name "crate5"
+  size 2 0.4 0.6
+}
+OilBarrel {
+  translation 0.2 -0.4 0.44
+  name "barrel1"
+}
+OilBarrel {
+  translation -2.8 0.2 0.44
+  name "barrel2"
+}
+OilBarrel {
+  translation 3 1.8 0.44
+  name "barrel3"
+}
+OilBarrel {
+  translation 1 -3 0.44
+  name "barrel4"
+}
+DEF PIONEER Pioneer3dx {
+  hidden position_0_0 0.2042936532087829
+  hidden position_0_1 2028.9350647782992
+  hidden position_0_2 1844.5809199559862
+  hidden linearVelocity_0 0.6040202319094209 -0.0013936170195639405 7.739398110268779e-06
+  hidden angularVelocity_0 -0.0008505795734640644 0.014879450202945045 -0.5966182326028723
+  hidden rotation_1 0.6557743962729321 -0.5338351566210928 -0.5338351494124424 1.980744864440796
+  hidden position_1_0 -4841.512077501546
+  hidden linearVelocity_1 0.6079006954778268 0.07696173461140443 0.0019254314353929721
+  hidden angularVelocity_1 -6.619734143645598e-05 0.014678906035743337 -0.6125007840611448
+  hidden rotation_2 -1 0 0 3.459390973264131
+  hidden linearVelocity_2 0.6075969889135626 0.08272024471985792 0.002048638432385338
+  hidden angularVelocity_2 -2.23220310533698 16.03634798266585 -0.8584955925544099
+  hidden rotation_4 -0.6557472305334723 0.655747247180354 0.374153868699856 3.8576500609031195
+  hidden linearVelocity_4 0.6987800830383879 -0.045344576836951825 -0.001169077423195186
+  hidden angularVelocity_4 0.46374945071097257 7.13380128715378 -0.6351196700912867
+  hidden rotation_9 0.6482127598966126 -0.6482128218369434 0.3995501914821259 3.9018297302645313
+  hidden linearVelocity_9 0.5022621397400634 -0.03166922672464152 -0.0006188182387835515
+  hidden angularVelocity_9 0.34141898739663074 5.177321212882541 -0.6189141664768668
+  translation -2.587153352574597 1.1189044163538528 0.09494510195890596
+  rotation -0.025755825999804395 -0.41858192773589237 -0.9078137513829432 0.08710005486022676
+  controller "pioneer_lidar_nav"
+  extensionSlot [
+    SickLms291 {
+      translation 0.136 0 0.059
+    }
+  ]
+}
+Robot {
+  name "logger"
+  controller "trajectory_logger"
+  controllerArgs [
+    "--seconds=180"
+    "--out=analysis/pioneer_trajectory.csv"
+  ]
+  supervisor TRUE
+}

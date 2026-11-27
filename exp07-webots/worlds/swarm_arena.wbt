@@ -1,0 +1,110 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/obstacles/protos/OilBarrel.proto"
+
+WorldInfo {
+  info [
+    "Five e-pucks running a Braitenberg obstacle-avoidance controller; a supervisor logs trajectories."
+  ]
+  title "e-puck swarm arena"
+}
+Viewpoint {
+  orientation -0.1578106689651579 0.3187079497264571 0.9346234726037685 0.9744129143729946
+  position -0.8062584424141288 -1.5257424268857291 0.8887688958390743
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 1.6 1.6
+  wallHeight 0.08
+}
+WoodenBox {
+  translation 0.3 0.25 0.05
+  name "box1"
+  size 0.1 0.1 0.1
+}
+WoodenBox {
+  translation -0.35 -0.2 0.05
+  rotation 0 0 1 0.6
+  name "box2"
+  size 0.15 0.08 0.1
+}
+WoodenBox {
+  translation -0.25 0.4 0.05
+  name "box3"
+  size 0.08 0.2 0.1
+}
+OilBarrel {
+  translation 0.35 -0.35 0.044
+  name "barrel1"
+  height 0.088
+  radius 0.04
+}
+OilBarrel {
+  translation 0 0 0.044
+  name "barrel2"
+  height 0.088
+  radius 0.05
+}
+DEF EPUCK1 E-puck {
+  hidden position_0_0 472.2738468092443
+  hidden position_0_1 515.4956066938004
+  hidden rotation_1 0 -1 0 5.248236536404296
+  hidden rotation_2 0 1 0 0.2744115050742781
+  translation -0.0708926 0.450506 0.00118047
+  rotation 0.008743771607698446 0.008835831033417297 -0.9999227342890157 1.402879352021941
+  name "e-puck1"
+  controller "epuck_braitenberg"
+}
+DEF EPUCK2 E-puck {
+  hidden position_0_0 508.63331903239373
+  hidden position_0_1 524.8518644579939
+  hidden rotation_1 0 1 0 5.978494458026811
+  hidden rotation_2 0 -0.9999999999999999 0 2.9357013450913803
+  translation -0.7600027586675093 -0.6196740225883582 -9.913382773646569e-05
+  rotation -0.0008895091145268061 -0.0008123947143056198 0.9999992743939184 1.3442490043270843
+  name "e-puck2"
+  controller "epuck_braitenberg"
+}
+DEF EPUCK3 E-puck {
+  hidden position_0_0 488.2243182024292
+  hidden position_0_1 561.7362911568365
+  hidden rotation_1 0 -1 0 1.864135757578571
+  hidden rotation_2 0 -1 0 3.7503864893262824
+  translation 0.7497978497655967 -0.16753369230157472 0.0007837566846267598
+  rotation -0.019387916238959326 -0.0356127484449848 -0.9991775822405671 1.8718880712066375
+  name "e-puck3"
+  controller "epuck_braitenberg"
+}
+DEF EPUCK4 E-puck {
+  hidden position_0_0 553.0281770613486
+  hidden position_0_1 550.1159016691576
+  hidden rotation_1 0 1 0 0.10787002954501766
+  hidden rotation_2 0 -0.9999999999999999 0 2.804405362646058
+  translation 0.7290756035415507 -0.23118579846920753 -2.2878950256299477e-05
+  rotation 0.044663983973881854 -0.03589616693321519 0.9983569470560536 1.799372585755989
+  name "e-puck4"
+  controller "epuck_braitenberg"
+}
+DEF EPUCK5 E-puck {
+  hidden position_0_0 619.793605165125
+  hidden position_0_1 496.24499017927315
+  hidden rotation_1 0 1 0 4.041445061525498
+  hidden rotation_2 0 1 0 6.156536219265401
+  translation 0.3442395091554681 -0.27452431271185085 -0.0035068624872372743
+  rotation 0.011551883427630298 0.06546370627924263 -0.9977880822847403 2.8448661258497783
+  name "e-puck5"
+  controller "epuck_braitenberg"
+}
+Robot {
+  name "logger"
+  controller "trajectory_logger"
+  supervisor TRUE
+}
